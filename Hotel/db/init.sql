@@ -177,9 +177,12 @@ CREATE SEQUENCE public.staff_staff_id_seq
 ALTER SEQUENCE public.staff_staff_id_seq OWNER TO postgres;
 ALTER SEQUENCE public.staff_staff_id_seq OWNED BY public.staff.staff_id;
 
---
--- Значення за замовчуванням (Default)
---
+CREATE TABLE public.users (
+    id SERIAL PRIMARY KEY,
+    username character varying(255) NOT NULL UNIQUE,
+    password character varying(255) NOT NULL,
+    role character varying(50) NOT NULL
+);
 
 ALTER TABLE ONLY public.booking_services ALTER COLUMN bs_id SET DEFAULT nextval('public.booking_services_bs_id_seq'::regclass);
 ALTER TABLE ONLY public.bookings ALTER COLUMN booking_id SET DEFAULT nextval('public.bookings_booking_id_seq'::regclass);

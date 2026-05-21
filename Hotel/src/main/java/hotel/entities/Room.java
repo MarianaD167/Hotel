@@ -1,5 +1,6 @@
 package hotel.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,6 +23,7 @@ public class Room {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "room_type_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private RoomType roomType;
 
     private Integer floor;
